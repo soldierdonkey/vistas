@@ -39,7 +39,7 @@ pub fn run() {
 
 pub fn window_attributes() -> WindowAttributes {
     Window::default_attributes()
-        .with_title("Vistas: Wind Over the Ice Lake")
+        .with_title("The Pond in Winter")
         .with_inner_size(LogicalSize::new(1280.0, 800.0))
 }
 

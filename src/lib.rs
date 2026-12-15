@@ -1,4 +1,4 @@
-//! Vistas: wind over the ice lake. One crate for both outputs: the desktop
+//! The Pond in Winter. One crate for both outputs: the desktop
 //! window (`src/main.rs`) and the web page (the wasm entry point below).
 
 pub mod app;

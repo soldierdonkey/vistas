@@ -1,4 +1,4 @@
-# Vistas: Wind Over the Ice Lake
+# The Pond in Winter
 
 A real-time 3D scene with a fixed isometric camera, written in Rust with wgpu. Wind blows across a frozen lake. A late-1800s wooden surveyor's level on a tripod, standing on the ice, shines a laser at a levelling staff among the trees on the far shore. The wind makes the ice wobble, the wobbling ice tilts the tripod, and the beam wanders off the mark on the staff.
 
