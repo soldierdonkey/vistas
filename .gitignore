@@ -1,0 +1,12 @@
+# Rust build output
+/target/
+**/*.rs.bk
+
+# Trunk build output
+/dist/
+
+# OS / editor
+.DS_Store
+
+# Local tuning overrides, read by debug desktop builds (docs/features/tunables.md)
+/tunables.ron

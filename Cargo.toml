@@ -1,0 +1,49 @@
+[package]
+name = "vistas"
+version = "0.1.0"
+edition = "2024"
+description = "Wind over the ice lake: a line-drawn isometric scene, on the desktop and the web"
+publish = false
+
+[lib]
+# cdylib for the wasm build (Trunk), rlib for the desktop binary and the tests.
+crate-type = ["cdylib", "rlib"]
+
+# Not named `vistas`: on wasm the bin's output would collide with the lib's
+# `vistas.wasm`. The web build uses the lib (see `start` in src/lib.rs).
+[[bin]]
+name = "vistas-desktop"
+path = "src/main.rs"
+
+[dependencies]
+bytemuck = { version = "1", features = ["derive"] }
+cpal = "0.18"
+glam = { version = "0.34", features = ["bytemuck"] }
+log = "0.4"
+ron = "0.12.3"
+serde = { version = "1.0.230", features = ["derive"] }
+web-time = "1"
+# WebGPU only on the web (decisions: Q1), so no GLES/WebGL backend.
+wgpu = { version = "31", default-features = false, features = ["std", "wgsl", "metal", "vulkan", "dx12", "webgpu"] }
+winit = "0.30"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+env_logger = "0.11"
+png = "0.18"
+pollster = "0.4"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+console_error_panic_hook = "0.1"
+console_log = "1"
+# WebAudio, on the main thread.
+cpal = { version = "0.18", features = ["wasm-bindgen"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["Document", "Element", "EventTarget", "HtmlCanvasElement", "HtmlElement", "Location", "MediaQueryList", "Window"] }
+
+[profile.release]
+debug = "line-tables-only"
+
+[dev-dependencies]
+# The version wgpu uses, to validate every shader without a GPU.
+naga = { version = "31", features = ["wgsl-in"] }

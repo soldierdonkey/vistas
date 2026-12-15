@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vistas: Wind Over the Ice Lake</title>
+  <meta name="description" content="Wind over a frozen lake, drawn in light: a surveyor's level on the ice aims its beam at a staff on the far shore, and keeps missing.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cellipse cx='16' cy='22' rx='12' ry='6' fill='none' stroke='%237fb8ff' stroke-width='2'/%3E%3Cpath d='M16 14 11 24M16 14 21 24M16 14V23' stroke='%23e8c488' stroke-width='2'/%3E%3Cpath d='M16 13 29 4' stroke='%23ff5a48' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link data-trunk rel="rust" data-target-name="vistas" data-wasm-opt="z">
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    #vistas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+    .message { display: none; position: absolute; inset: 0; margin: auto; height: fit-content; width: fit-content;
+               max-width: 30em; box-sizing: border-box; padding: 1.5em; color: #cfd8e3; background: #000d;
+               font: 16px/1.6 system-ui, sans-serif; text-align: center; }
+    .message h1 { margin: 0 0 0.75em; font-size: 1.1em; font-weight: 500; letter-spacing: 0.08em; color: #fff; }
+    .message p { margin: 0 0 0.75em; }
+    .message button { font: inherit; color: #fff; background: none; border: 1px solid #7fb8ff; border-radius: 4px;
+                      padding: 0.3em 1.4em; cursor: pointer; }
+    body.no-webgpu #vistas { display: none; }
+    body.no-webgpu #no-webgpu, body.gpu-lost #gpu-lost { display: block; }
+  </style>
+</head>
+<body>
+  <canvas id="vistas"></canvas>
+  <div id="no-webgpu" class="message" role="alert">
+    <h1>Wind Over the Ice Lake</h1>
+    <p>This scene is drawn with WebGPU, which isn't available in this browser.</p>
+    <p>Try a current version of Chrome, Edge, Safari or Firefox, with hardware acceleration turned on.</p>
+  </div>
+  <div id="gpu-lost" class="message" role="alert">
+    <p>The graphics device stopped responding, so the scene has stopped.</p>
+    <button type="button" onclick="location.reload()">Reload</button>
+  </div>
+  <noscript>
+    <style>#vistas { display: none; } #no-script { display: block; }</style>
+    <div id="no-script" class="message">
+      <h1>Wind Over the Ice Lake</h1>
+      <p>This scene needs JavaScript and WebGPU.</p>
+    </div>
+  </noscript>
+</body>
+</html>
