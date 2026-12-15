@@ -12,7 +12,7 @@ use crate::params::Entry;
 use stroke_font::{CAP_HEIGHT, glyph};
 
 /// The description on the entry screen.
-pub const DESCRIPTION: &str = "<placeholder>";
+pub const DESCRIPTION: &str = "The Pond in Winter";
 /// The line below it, on every device.
 pub const PROMPT: &str = "enter the experience";
 
